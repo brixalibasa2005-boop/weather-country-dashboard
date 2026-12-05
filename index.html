@@ -1,60 +1,139 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Weather & Countries Dashboard</title>
-  <link rel="stylesheet" href="style.css" />
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Weather & Location Dashboard</title>
+
+<link rel="icon" href="data:,">
+
+<link rel="stylesheet" href="style.css">
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+
 </head>
+
+
 <body>
-  <div class="container">
-    <header>
-      <h1>🌍 Weather & Countries Dashboard</h1>
-      <p>Mag-search ng kahit anong bansa para makita ang detalye at kasalukuyang panahon sa capital nito.</p>
-    </header>
 
-    <div class="search-box">
-      <input type="text" id="countryInput" placeholder="Halimbawa: Philippines, Japan, Canada..." />
-      <button id="searchBtn">Search</button>
-    </div>
 
-    <div id="statusMessage" class="status"></div>
+<nav class="navbar">
 
-    <main id="dashboard" class="dashboard hidden">
-      <!-- Country Info Card -->
-      <section class="card country-card">
-        <img id="flagImg" src="" alt="Country Flag" />
-        <h2 id="countryName">Country Name</h2>
-        <ul class="info-list">
-          <li><strong>Capital:</strong> <span id="capital">-</span></li>
-          <li><strong>Region:</strong> <span id="region">-</span></li>
-          <li><strong>Population:</strong> <span id="population">-</span></li>
-          <li><strong>Currency:</strong> <span id="currency">-</span></li>
-          <li><strong>Language(s):</strong> <span id="languages">-</span></li>
-        </ul>
-      </section>
+<h1>🌎 Weather & Location Dashboard</h1>
 
-      <!-- Weather Info Card -->
-      <section class="card weather-card">
-        <h2>🌤️ Current Weather in <span id="weatherCity">Capital</span></h2>
-        <div class="temp-display">
-          <span id="temperature">--</span>°C
-        </div>
-        <p id="weatherDesc" class="weather-desc">Condition</p>
-        <div class="weather-details">
-          <div class="detail-box">
-            <span>💨 Wind Speed</span>
-            <strong id="windSpeed">-- km/h</strong>
-          </div>
-          <div class="detail-box">
-            <span>💧 Humidity</span>
-            <strong id="humidity">--%</strong>
-          </div>
-        </div>
-      </section>
-    </main>
-  </div>
+</nav>
 
-  <script src="script.js"></script>
+
+
+<div class="container">
+
+
+<div class="search-box">
+
+<input 
+id="searchInput"
+type="text"
+placeholder="Search country or city..."
+>
+
+
+<button onclick="searchLocation()">
+Search
+</button>
+
+
+</div>
+
+
+
+
+
+<div class="info-container">
+
+
+<div class="info-card">
+
+<h3>Location</h3>
+
+<p id="location">---</p>
+
+</div>
+
+
+<div class="info-card">
+
+<h3>Country</h3>
+
+<p id="country">---</p>
+
+</div>
+
+
+<div class="info-card">
+
+<h3>Population</h3>
+
+<p id="population">---</p>
+
+</div>
+
+
+<div class="info-card">
+
+<h3>Temperature</h3>
+
+<p id="temperature">---</p>
+
+</div>
+
+
+</div>
+
+
+
+
+
+<div class="chart-card">
+
+<h2>Temperature Forecast</h2>
+
+<canvas id="temperatureChart"></canvas>
+
+</div>
+
+
+
+<div class="chart-card">
+
+<h2>Humidity</h2>
+
+<canvas id="humidityChart"></canvas>
+
+</div>
+
+
+
+<div class="chart-card">
+
+<h2>Wind Speed</h2>
+
+<canvas id="windChart"></canvas>
+
+</div>
+
+
+
+</div>
+
+
+
+
+<script src="script.js"></script>
+
+
 </body>
+
 </html>
